@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notes App · Tagged Notes Manager</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="brand">
+            <div class="brand-logo">
+              <i class="fas fa-sticky-note"></i>
+            </div>
+            <div class="brand-text">
+              <h1>Notes</h1>
+              <p>Tagged & Organized</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-stats">
+          <div class="stat-item">
+            <i class="fas fa-file-alt"></i>
+            <div>
+              <span class="stat-value" id="total-notes">0</span>
+              <span class="stat-label">Notes</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <i class="fas fa-tags"></i>
+            <div>
+              <span class="stat-value" id="total-tags">0</span>
+              <span class="stat-label">Tags</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3 class="sidebar-title">Quick Filters</h3>
+          <button class="filter-btn filter-btn--active" data-filter="all">
+            <i class="fas fa-th"></i>
+            <span>All Notes</span>
+          </button>
+          <button class="filter-btn" data-filter="favorites">
+            <i class="fas fa-star"></i>
+            <span>Favorites</span>
+          </button>
+          <button class="filter-btn" data-filter="recent">
+            <i class="fas fa-clock"></i>
+            <span>Recent</span>
+          </button>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-section-header">
+            <h3 class="sidebar-title">Tags</h3>
+            <button class="btn-icon-small" id="add-tag-btn" title="Add Tag">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+          <div class="tags-list" id="tags-list">
+            <!-- Tags will be dynamically added here -->
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <p>Day 66 · 100 Days of Code</p>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+          <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input
+              type="text"
+              class="search-input"
+              id="search-input"
+              placeholder="Search notes..."
+            />
+            <button class="btn-clear-search" id="clear-search" style="display: none">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <div class="top-bar-actions">
+            <button class="btn-icon" id="view-toggle" title="Toggle View">
+              <i class="fas fa-th"></i>
+            </button>
+            <button class="btn-primary" id="new-note-btn">
+              <i class="fas fa-plus"></i>
+              New Note
+            </button>
+          </div>
+        </header>
+
+        <!-- Notes Container -->
+        <div class="notes-container" id="notes-container">
+          <!-- Notes will be dynamically added here -->
+          <div class="empty-state" id="empty-state">
+            <div class="empty-icon">
+              <i class="fas fa-sticky-note"></i>
+            </div>
+            <h2>No notes yet</h2>
+            <p>Create your first note to get started</p>
+            <button class="btn-primary" id="empty-new-note-btn">
+              <i class="fas fa-plus"></i>
+              Create Note
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Note Modal -->
+    <div class="modal" id="note-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modal-title">New Note</h2>
+          <button class="btn-icon" id="close-modal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <input
+              type="text"
+              class="form-input form-input--large"
+              id="note-title"
+              placeholder="Note title..."
+            />
+          </div>
+          <div class="form-group">
+            <textarea
+              class="form-textarea"
+              id="note-content"
+              placeholder="Start writing your note..."
+              rows="12"
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tags</label>
+            <div class="tags-input-container">
+              <div class="tags-input" id="tags-input">
+                <!-- Tags will be added here -->
+              </div>
+              <input
+                type="text"
+                class="tags-input-field"
+                id="tag-input"
+                placeholder="Add tags..."
+              />
+            </div>
+            <div class="tags-suggestions" id="tags-suggestions"></div>
+          </div>
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="note-favorite" />
+              <span>Mark as favorite</span>
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" id="cancel-note">Cancel</button>
+          <button class="btn-primary" id="save-note">Save Note</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tag Modal -->
+    <div class="modal" id="tag-modal">
+      <div class="modal-content modal-content--small">
+        <div class="modal-header">
+          <h2>Create Tag</h2>
+          <button class="btn-icon" id="close-tag-modal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Tag Name</label>
+            <input
+              type="text"
+              class="form-input"
+              id="tag-name-input"
+              placeholder="Enter tag name..."
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tag Color</label>
+            <div class="color-picker">
+              <button
+                class="color-option"
+                data-color="#6366f1"
+                style="background: #6366f1"
+              ></button>
+              <button
+                class="color-option"
+                data-color="#8b5cf6"
+                style="background: #8b5cf6"
+              ></button>
+              <button
+                class="color-option"
+                data-color="#ec4899"
+                style="background: #ec4899"
+              ></button>
+              <button
+                class="color-option"
+                data-color="#ef4444"
+                style="background: #ef4444"
+              ></button>
+              <button
+                class="color-option"
+                data-color="#f59e0b"
+                style="background: #f59e0b"
+              ></button>
+              <button
+                class="color-option"
+                data-color="#10b981"
+                style="background: #10b981"
+              ></button>
+              <button
+                class="color-option"
+                data-color="#06b6d4"
+                style="background: #06b6d4"
+              ></button>
+              <button
+                class="color-option"
+                data-color="#3b82f6"
+                style="background: #3b82f6"
+              ></button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" id="cancel-tag">Cancel</button>
+          <button class="btn-primary" id="save-tag">Create Tag</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="delete-modal">
+      <div class="modal-content modal-content--small">
+        <div class="modal-body">
+          <div class="delete-icon">
+            <i class="fas fa-trash"></i>
+          </div>
+          <h2>Delete Note?</h2>
+          <p>This action cannot be undone.</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" id="cancel-delete">Cancel</button>
+          <button class="btn-danger" id="confirm-delete">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
+
